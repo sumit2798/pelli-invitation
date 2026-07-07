@@ -1,0 +1,1122 @@
+/* Root Variables for a bright, comic-book / cartoon style */
+:root {
+  --primary-color: #ff4757; /* Playful Pink/Red */
+  --secondary-color: #ffa502; /* Vibrant Gold/Orange */
+  --accent-color: #1e90ff; /* Electric Blue */
+  --bg-color: #f7f1e3; /* Soft Cream */
+  --text-dark: #2c3e50; /* Charcoal */
+  --card-bg: #ffffff;
+  --font-title: 'Fredoka', sans-serif;
+  --font-body: 'Quicksand', sans-serif;
+  --border-radius: 16px;
+  --comic-border: 3px solid #2c3e50;
+  --comic-shadow: 6px 6px 0px #2c3e50;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-color);
+  color: var(--text-dark);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  background-color: #fff;
+  border-bottom: var(--comic-border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-family: var(--font-title);
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: var(--primary-color);
+  text-shadow: 2px 2px 0px #2c3e50;
+}
+
+.nav a {
+  margin-left: 1.5rem;
+  text-decoration: none;
+  color: var(--text-dark);
+  font-weight: bold;
+  font-size: 1.1rem;
+  transition: color 0.2s;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+}
+
+.nav a:hover {
+  background-color: #ffeaa7;
+  color: var(--primary-color);
+}
+
+/* Hero Section */
+.hero {
+  min-height: 90vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 4rem 2rem;
+  background-image: radial-gradient(#ffeaa7 20%, transparent 20%), radial-gradient(#ffeaa7 20%, transparent 20%);
+  background-size: 40px 40px;
+  background-position: 0 0, 20px 20px;
+}
+
+.hero-content {
+  background-color: var(--card-bg);
+  border: var(--comic-border);
+  box-shadow: var(--comic-shadow);
+  border-radius: var(--border-radius);
+  max-width: 900px;
+  width: 100%;
+  padding: 4.5rem 3rem 3rem 3rem; /* Ticker-conscious top padding */
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.hero-content:hover {
+  transform: rotate(-0.5deg) scale(1.01);
+  box-shadow: 8px 8px 0px #2c3e50;
+}
+
+/* News Ticker Styling */
+.news-ticker {
+  background-color: #ffeaa7;
+  border-bottom: var(--comic-border);
+  overflow: hidden;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.ticker-text {
+  display: inline-block;
+  padding-left: 100%;
+  animation: ticker-marquee 30s infinite linear;
+  font-family: var(--font-title);
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: var(--text-dark);
+}
+
+@keyframes ticker-marquee {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-100%, 0, 0); }
+}
+
+.badge {
+  display: inline-block;
+  background-color: #ff6b6b;
+  color: white;
+  padding: 0.5rem 1rem;
+  font-family: var(--font-title);
+  font-weight: bold;
+  border-radius: 30px;
+  border: 2px solid #2c3e50;
+  margin-bottom: 1.5rem;
+  animation: wobble 1s infinite alternate;
+}
+
+.hero h1 {
+  font-family: var(--font-title);
+  font-size: clamp(2rem, 8vw, 4.5rem);
+  color: var(--primary-color);
+  margin-bottom: 0.5rem;
+  text-shadow: 4px 4px 0px #2c3e50;
+}
+
+.subtitle {
+  font-size: clamp(1.1rem, 3.5vw, 1.4rem);
+  margin-bottom: 2rem;
+  color: #57606f;
+  font-weight: bold;
+}
+
+/* Cartoon Banner */
+.cartoon-banner {
+  margin: 2rem 0;
+  display: flex;
+  justify-content: center;
+}
+
+.interactive-cartoon-img {
+  max-width: 100%;
+  height: auto;
+  border: var(--comic-border);
+  box-shadow: var(--comic-shadow);
+  border-radius: var(--border-radius);
+  max-height: 350px;
+  object-fit: contain;
+  background-color: #fff;
+  transition: transform 0.3s ease;
+}
+
+.interactive-cartoon-img:hover {
+  transform: scale(1.03) rotate(-1deg);
+}
+
+/* Sarcastic Status Dashboard */
+.status-container {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: var(--comic-border);
+  text-align: left;
+}
+
+.status-container h3 {
+  font-family: var(--font-title);
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  color: var(--text-dark);
+  text-align: center;
+}
+
+/* Ledger Table Styling */
+.ledger-subtitle {
+  font-size: 1.1rem;
+  color: #57606f;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  font-weight: bold;
+}
+
+.ledger-table-container {
+  overflow-x: auto;
+  border: var(--comic-border);
+  box-shadow: 4px 4px 0px #2c3e50;
+  border-radius: var(--border-radius);
+  background-color: #fffdf0; /* parchment paper background */
+  margin: 0 auto;
+  max-width: 850px;
+}
+
+.ledger-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+.ledger-table th,
+.ledger-table td {
+  padding: 0.8rem 1rem;
+  border: 2px solid #2c3e50;
+  line-height: 1.4;
+  vertical-align: middle;
+}
+
+.ledger-table th {
+  background-color: #ffeaa7;
+  font-family: var(--font-title);
+  color: var(--text-dark);
+  font-weight: bold;
+}
+
+.ledger-table tbody tr:hover {
+  background-color: #fcf8d7;
+}
+
+.verdict {
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.status-cleared {
+  color: #20bf6b;
+}
+
+.status-compromise {
+  color: #ffa502;
+}
+
+.status-pending {
+  color: #ff4757;
+  animation: wobble 0.5s infinite alternate;
+}
+
+.status-confidential {
+  color: #2f3542;
+}
+
+/* Hidden Class for Controls */
+.hidden {
+  display: none !important;
+}
+
+/* Main Mode Tab Styling */
+.main-mode-controls {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.mode-btn {
+  font-family: var(--font-title);
+  font-size: 1.4rem;
+  padding: 1rem 2.5rem;
+  border: var(--comic-border);
+  border-radius: 12px;
+  background-color: #f1f2f6;
+  cursor: pointer;
+  box-shadow: 4px 4px 0px #2c3e50;
+  transition: all 0.2s ease;
+}
+
+.mode-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #2c3e50;
+  background-color: #ffeaa7;
+}
+
+.mode-btn.active {
+  background-color: var(--primary-color);
+  color: white;
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px #2c3e50;
+}
+
+/* Section Common */
+.section {
+  padding: 5rem 2rem;
+  text-align: center;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section h2 {
+  font-family: var(--font-title);
+  font-size: 3.5rem;
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+  text-shadow: 3px 3px 0px #2c3e50;
+}
+
+.section-desc {
+  font-size: 1.2rem;
+  margin-bottom: 3rem;
+  color: #57606f;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Timeline Buttons */
+.timeline-controls {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+}
+
+.timeline-btn {
+  font-family: var(--font-title);
+  font-size: 1.2rem;
+  padding: 0.8rem 2rem;
+  border: var(--comic-border);
+  border-radius: 30px;
+  background-color: white;
+  cursor: pointer;
+  box-shadow: 4px 4px 0px #2c3e50;
+  transition: all 0.2s ease;
+}
+
+.timeline-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #2c3e50;
+  background-color: #ffeaa7;
+}
+
+.timeline-btn.active {
+  background-color: var(--secondary-color);
+  color: white;
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px #2c3e50;
+}
+
+/* Simulator Display */
+.simulator-display {
+  background-color: white;
+  border: var(--comic-border);
+  box-shadow: var(--comic-shadow);
+  border-radius: var(--border-radius);
+  padding: 3rem;
+  margin-bottom: 4rem;
+}
+
+.character-container {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  min-height: 300px;
+  position: relative;
+  padding-bottom: 2rem;
+  border-bottom: 2px dashed #2c3e50;
+}
+
+.avatar {
+  width: 200px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.avatar-label {
+  font-family: var(--font-title);
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin-top: 1rem;
+  margin-bottom: 0;
+  background-color: #2c3e50;
+  color: white;
+  padding: 0.3rem 1rem;
+  border-radius: 20px;
+}
+
+.svg-avatar {
+  width: 100%;
+  height: 200px;
+  overflow: visible;
+}
+
+/* Thought Bubbles (Always Visible, floating animation) */
+.thought-bubble {
+  position: absolute;
+  top: -110px;
+  background-color: #fff;
+  border: var(--comic-border);
+  padding: 0.8rem;
+  border-radius: 20px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  box-shadow: 4px 4px 0px #2c3e50;
+  width: 220px;
+  text-align: center;
+  z-index: 10;
+  opacity: 1;
+  transform-origin: bottom center;
+  animation: float-bubble 3s infinite alternate ease-in-out;
+}
+
+.bride-avatar .thought-bubble {
+  left: -40px;
+}
+
+.groom-avatar .thought-bubble {
+  right: -40px;
+}
+
+.thought-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 15px 15px 0;
+  border-style: solid;
+  border-color: #2c3e50 transparent;
+  display: block;
+  width: 0;
+}
+
+.thought-bubble::before {
+  content: '';
+  position: absolute;
+  bottom: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 12px 12px 0;
+  border-style: solid;
+  border-color: #fff transparent;
+  display: block;
+  width: 0;
+  z-index: 11;
+}
+
+/* Popping animation triggered by javascript */
+.thought-bubble.popping {
+  animation: pop-bounce 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes pop-bounce {
+  0% { transform: scale(0.2); opacity: 0; }
+  70% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+@keyframes float-bubble {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-8px); }
+}
+
+/* Stage Accessories Styles */
+
+/* Hiding all by default */
+.disco-ball, .wedding-horse, .fire-pit {
+  display: none;
+  position: absolute;
+  z-index: 5;
+}
+
+/* 1. Vadhina Asking / Mangalasnaanam: Tilting Vadhina Emoji */
+.vadhina-active .disco-ball,
+.mangalasnaanam-active .disco-ball {
+  display: block;
+  font-size: 3.5rem;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  transform-origin: top center;
+  animation: tilt-bucket 2s infinite alternate ease-in-out;
+}
+
+@keyframes tilt-bucket {
+  0% { transform: translateX(-50%) rotate(0deg); }
+  30% { transform: translateX(-50%) rotate(-20deg); }
+  70% { transform: translateX(-50%) rotate(20deg); }
+  100% { transform: translateX(-50%) rotate(0deg); }
+}
+
+/* 2. Friend Asking / Jeelakarra: Floating Party Grain */
+.friend-active .wedding-horse,
+.jeelakarra-active .wedding-horse {
+  display: block;
+  font-size: 3.5rem;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: leaf-float 2.5s infinite alternate ease-in-out;
+}
+
+@keyframes leaf-float {
+  0% { transform: translateX(-50%) translateY(0) rotate(0deg) scale(1); }
+  100% { transform: translateX(-50%) translateY(15px) rotate(20deg) scale(1.1); }
+}
+
+/* 3. Parents / Uncle / Talambralu / Bhojanam Asking: Shaking Calendar date card */
+.parents-active .fire-pit,
+.uncle-active .fire-pit,
+.talambralu-active .fire-pit,
+.bhojanam-active .fire-pit {
+  display: block;
+  width: 120px;
+  height: 120px;
+  bottom: 0px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: bowl-shake 0.8s infinite alternate ease-in-out;
+}
+
+@keyframes bowl-shake {
+  0% { transform: translateX(-50%) translateY(0) rotate(0deg); }
+  100% { transform: translateX(-50%) translateY(-5px) rotate(3deg); }
+}
+
+.fire-pit-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.flame-outer {
+  animation: flicker-flame 0.5s infinite alternate ease-in-out;
+  transform-origin: bottom center;
+}
+
+.flame-middle {
+  animation: flicker-flame 0.4s infinite alternate-reverse ease-in-out;
+  transform-origin: bottom center;
+}
+
+.flame-inner {
+  animation: flicker-flame 0.3s infinite alternate ease-in-out;
+  transform-origin: bottom center;
+}
+
+@keyframes flicker-flame {
+  0% { transform: scale(0.9) skewX(-2deg); }
+  100% { transform: scale(1.1) skewX(2deg); }
+}
+
+/* 4. Reception: Paparazzi Flash Overlay */
+.camera-flash {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: white;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 20;
+  border-radius: var(--border-radius);
+}
+
+.reception-active ~ .camera-flash,
+.camera-flash.flashing {
+  animation: camera-flash-anim 2.5s infinite;
+}
+
+@keyframes camera-flash-anim {
+  0% { opacity: 0; }
+  5% { opacity: 0.8; }
+  7% { opacity: 0; }
+  12% { opacity: 0.8; }
+  15% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+
+/* Active Phase Animations */
+
+/* 1. Vadhina / Jeelakarra: Groom sweats/shakes in panic, Bride looks annoyed */
+.vadhina-active .groom-avatar .sweat-drop,
+.jeelakarra-active .groom-avatar .sweat-drop {
+  animation: sweat-drip 1.5s infinite linear;
+  opacity: 1;
+}
+.vadhina-active .groom-avatar .svg-avatar,
+.jeelakarra-active .groom-avatar .svg-avatar {
+  animation: groom-shake 0.15s infinite linear;
+}
+.vadhina-active .bride-avatar .svg-avatar,
+.jeelakarra-active .bride-avatar .svg-avatar {
+  animation: bride-sway 2s infinite alternate ease-in-out;
+}
+
+/* 2. College Friend / Mangalasnaanam: Both are dancing/waving hands */
+.friend-active .bride-avatar .svg-avatar,
+.mangalasnaanam-active .bride-avatar .svg-avatar {
+  animation: bride-dance 0.8s infinite alternate ease-in-out;
+}
+.friend-active .bride-avatar .hand-left,
+.mangalasnaanam-active .bride-avatar .hand-left {
+  animation: bride-hand-dance-left 0.4s infinite alternate ease-in-out;
+}
+.friend-active .bride-avatar .hand-right,
+.mangalasnaanam-active .bride-avatar .hand-right {
+  animation: bride-hand-dance-right 0.4s infinite alternate ease-in-out;
+}
+
+.friend-active .groom-avatar .svg-avatar,
+.mangalasnaanam-active .groom-avatar .svg-avatar {
+  animation: groom-penguin 1.2s infinite alternate ease-in-out;
+}
+.friend-active .groom-avatar .hand-left,
+.mangalasnaanam-active .groom-avatar .hand-left {
+  animation: groom-hand-penguin-left 0.6s infinite alternate ease-in-out;
+}
+.friend-active .groom-avatar .hand-right,
+.mangalasnaanam-active .groom-avatar .hand-right {
+  animation: groom-hand-penguin-right 0.6s infinite alternate ease-in-out;
+}
+
+/* 3. CA Ajit's Parents / Talambralu: Both are crying/sobbing in frustration */
+.parents-active .bride-avatar .svg-avatar,
+.parents-active .groom-avatar .svg-avatar,
+.talambralu-active .bride-avatar .svg-avatar,
+.talambralu-active .groom-avatar .svg-avatar {
+  animation: sobbing 0.3s infinite alternate ease-in-out;
+}
+
+/* 4. Gossip Uncle / Bhojanam: Both stand super stiffly, robotic fake smiles */
+.uncle-active .bride-avatar .svg-avatar,
+.uncle-active .groom-avatar .svg-avatar,
+.bhojanam-active .bride-avatar .svg-avatar,
+.bhojanam-active .groom-avatar .svg-avatar {
+  animation: robot-smile 2s infinite alternate ease-in-out;
+}
+
+/* Hide Bride completely during Ask Pelli Eppudu phase because she is a mystery */
+.vadhina-active .bride-avatar,
+.friend-active .bride-avatar,
+.parents-active .bride-avatar,
+.uncle-active .bride-avatar {
+  display: none !important;
+}
+
+/* Keyframes */
+@keyframes bride-dance {
+  0% { transform: translateY(0) rotate(-5deg); }
+  100% { transform: translateY(-15px) rotate(5deg); }
+}
+
+@keyframes bride-hand-dance-left {
+  0% { cy: 65; cx: 28; }
+  100% { cy: 45; cx: 20; }
+}
+
+@keyframes bride-hand-dance-right {
+  0% { cy: 65; cx: 72; }
+  100% { cy: 45; cx: 80; }
+}
+
+@keyframes groom-penguin {
+  0% { transform: rotate(-8deg); }
+  100% { transform: rotate(8deg); }
+}
+
+@keyframes groom-hand-penguin-left {
+  0% { cy: 65; cx: 28; }
+  100% { cy: 58; cx: 24; }
+}
+
+@keyframes groom-hand-penguin-right {
+  0% { cy: 65; cx: 72; }
+  100% { cy: 58; cx: 76; }
+}
+
+@keyframes groom-riding {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-15px); }
+}
+
+@keyframes groom-shake {
+  0% { transform: translate(1px, 1px) rotate(0deg); }
+  100% { transform: translate(-1px, -1px) rotate(1deg); }
+}
+
+@keyframes bride-sway {
+  0% { transform: rotate(-3deg); }
+  100% { transform: rotate(3deg); }
+}
+
+@keyframes sweat-drip {
+  0% { cy: 35; opacity: 1; }
+  80% { opacity: 1; }
+  100% { cy: 50; opacity: 0; }
+}
+
+@keyframes groom-sweating {
+  0% { transform: scale(1); }
+  100% { transform: scale(0.98); }
+}
+
+@keyframes bride-counting {
+  0% { cy: 65; cx: 72; }
+  100% { cy: 55; cx: 76; }
+}
+
+@keyframes robot-smile {
+  0% { transform: translateY(0); }
+  5% { transform: translateY(-4px); }
+  10% { transform: translateY(0); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes groom-escape-run {
+  0% { transform: translateX(0) rotate(0deg); }
+  50% { transform: translateX(25px) rotate(5deg); }
+  100% { transform: translateX(0) rotate(0deg); }
+}
+
+@keyframes sobbing {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(6px); }
+}
+
+@keyframes wobble {
+  0% { transform: rotate(-3deg); }
+  100% { transform: rotate(3deg); }
+}
+
+/* Description Box */
+.description-box {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background-color: #f8f9fa;
+  border-left: 5px solid var(--primary-color);
+  border-radius: 8px;
+  text-align: left;
+}
+
+.description-box h3 {
+  font-family: var(--font-title);
+  font-size: 1.6rem;
+  color: var(--primary-color);
+  margin-bottom: 0.5rem;
+}
+
+.description-box p {
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+/* RSVP Card */
+.rsvp-section {
+  background-color: #dff9fb;
+  border-top: var(--comic-border);
+  border-bottom: var(--comic-border);
+}
+
+.rsvp-card {
+  background-color: white;
+  border: var(--comic-border);
+  box-shadow: var(--comic-shadow);
+  border-radius: var(--border-radius);
+  padding: 3rem;
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.rsvp-card h2 {
+  text-align: center;
+}
+
+.rsvp-card p {
+  text-align: center;
+  font-weight: bold;
+  color: #57606f;
+  margin-bottom: 2rem;
+}
+
+.form-group {
+  margin-bottom: 2rem;
+}
+
+.form-group label {
+  display: block;
+  font-family: var(--font-title);
+  font-size: 1.15rem;
+  margin-bottom: 0.8rem;
+  color: var(--text-dark);
+}
+
+.form-group input[type="text"],
+.form-group select {
+  width: 100%;
+  padding: 1rem;
+  font-size: 1rem;
+  border: var(--comic-border);
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-weight: bold;
+  background-color: #f8f9fa;
+  outline: none;
+}
+
+.form-group input[type="text"]:focus,
+.form-group select:focus {
+  background-color: #fff;
+  border-color: var(--primary-color);
+}
+
+/* Sarcastic Radio Options */
+.radio-options {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.radio-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  background-color: #f8f9fa;
+  border: var(--comic-border);
+  border-radius: 12px;
+  padding: 1.2rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.radio-card:hover {
+  background-color: #ffeaa7;
+  transform: translate(-1px, -1px);
+}
+
+.radio-card input[type="radio"] {
+  margin-top: 0.3rem;
+  accent-color: var(--primary-color);
+  transform: scale(1.3);
+}
+
+.radio-text strong {
+  display: block;
+  font-family: var(--font-title);
+  color: var(--primary-color);
+  font-size: 1.1rem;
+}
+
+/* Submit Button */
+.submit-btn {
+  display: block;
+  width: 100%;
+  font-family: var(--font-title);
+  font-size: 1.3rem;
+  padding: 1rem;
+  background-color: var(--primary-color);
+  color: white;
+  border: var(--comic-border);
+  border-radius: var(--border-radius);
+  box-shadow: 4px 4px 0px #2c3e50;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.submit-btn:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 7px 7px 0px #2c3e50;
+  background-color: #ff6b81;
+}
+
+.rsvp-result {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background-color: #2ed573;
+  color: white;
+  border: var(--comic-border);
+  box-shadow: 4px 4px 0px #2c3e50;
+  border-radius: var(--border-radius);
+  font-weight: bold;
+  text-align: center;
+  font-size: 1.2rem;
+  animation: popIn 0.3s ease-out;
+}
+
+.rsvp-result.hidden {
+  display: none;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Rating Section */
+.rating-section {
+  border-bottom: var(--comic-border);
+}
+
+.rating-container {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  flex-wrap: wrap;
+  margin: 2rem 0;
+}
+
+.rating-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: white;
+  border: var(--comic-border);
+  box-shadow: var(--comic-shadow);
+  border-radius: var(--border-radius);
+  padding: 1.5rem 2rem;
+  min-width: 280px;
+}
+
+.rating-box span {
+  font-family: var(--font-title);
+  font-weight: bold;
+  font-size: 1.15rem;
+  margin-bottom: 1rem;
+}
+
+.stars {
+  display: flex;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.star {
+  font-size: 2rem;
+  transition: transform 0.2s;
+}
+
+.star:hover {
+  transform: scale(1.3) rotate(15deg);
+}
+
+.star.active {
+  animation: star-pulse 0.3s ease-out;
+}
+
+@keyframes star-pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.4); }
+  100% { transform: scale(1.2); }
+}
+
+.rating-feedback {
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: var(--primary-color);
+  min-height: 2rem;
+}
+
+/* Footer */
+.footer {
+  background-color: #2c3e50;
+  color: #fff;
+  padding: 3rem 2rem;
+  text-align: center;
+  border-top: var(--comic-border);
+}
+
+.footer p {
+  font-family: var(--font-title);
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.footer .small {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: #bdc581;
+}
+
+/* Responsive fixes */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 3rem;
+  }
+  .character-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 9rem; /* Generous gap for vertically stacked thought bubbles */
+  }
+  .thought-bubble {
+    top: -105px;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+  }
+  /* Convert Table to Card Layout on mobile/tablets for pristine readability */
+  .ledger-table-container {
+    border: none;
+    box-shadow: none;
+    background-color: transparent;
+  }
+  
+  .ledger-table, 
+  .ledger-table tbody, 
+  .ledger-table tr, 
+  .ledger-table td { 
+    display: block; 
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  .ledger-table thead {
+    display: none; /* Hide standard column headers */
+  }
+  
+  .ledger-table tr {
+    margin-bottom: 1.8rem;
+    border: var(--comic-border);
+    box-shadow: 4px 4px 0px #2c3e50;
+    border-radius: 12px;
+    background-color: #fffdf0;
+    overflow: hidden;
+  }
+  
+  .ledger-table td {
+    border: none;
+    border-bottom: 2px dashed #2c3e50;
+    position: relative;
+    padding: 1rem 1rem 1rem 42%;
+    text-align: right;
+    min-height: 44px;
+    font-size: 0.95rem;
+  }
+  
+  .ledger-table td:last-child {
+    border-bottom: none;
+  }
+  
+  /* Inject labels dynamically using data-label attributes */
+  .ledger-table td::before {
+    content: attr(data-label);
+    position: absolute;
+    top: 50%;
+    left: 1rem;
+    width: 38%;
+    transform: translateY(-50%);
+    font-weight: bold;
+    text-align: left;
+    font-family: var(--font-title);
+    color: var(--primary-color);
+  }
+  
+  .verdict {
+    text-align: right !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .main-mode-controls {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: stretch;
+  }
+  .mode-btn {
+    padding: 0.8rem 1.5rem;
+    font-size: 1.2rem;
+    text-align: center;
+  }
+  .timeline-controls {
+    gap: 0.6rem;
+    margin-bottom: 2rem;
+  }
+  .timeline-btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+  }
+  .rating-container {
+    gap: 1.5rem;
+  }
+  .rating-box {
+    min-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .timeline-btn {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.82rem;
+  }
+  .section {
+    padding: 3rem 1rem;
+  }
+  .hero-content {
+    padding: 4.5rem 1.2rem 2rem 1.2rem;
+  }
+  .logo {
+    font-size: 1.2rem;
+  }
+  .nav {
+    gap: 0.8rem;
+  }
+  .nav a {
+    font-size: 0.9rem;
+  }
+}
